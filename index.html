@@ -555,37 +555,27 @@
 
     .hero-photo-frame {
       position: relative;
-
       width: 100%;
       height: calc(100svh - 88px);
-
       display: flex;
       align-items: flex-end;
       justify-content: center;
-
       overflow: visible;
-
       background: transparent;
-
       z-index: 2;
     }
 
     .hero-photo {
       display: block;
-
-      width: 100%;
-      height: 100%;
-
+      width: 112%;
+      height: 112%;
+      max-width: none;
       object-fit: contain;
       object-position: center bottom;
-
-      transform: none;
-
-      filter:
-        drop-shadow(0 25px 35px rgba(0, 0, 0, .12));
-
-      transition:
-        transform .6s ease;
+      transform: translateY(-100px) !important;
+      transform-origin: center bottom;
+      filter: drop-shadow(0 25px 35px rgba(0, 0, 0, .2));
+      transition: transform .6s ease;
     }
 
     /* =========================
@@ -652,11 +642,11 @@
 
       position: absolute;
 
-      width: 500px;
-      height: 500px;
+      width: 620px;
+      height: 460px;
 
-      left: 35%;
-      top: 42%;
+      left: 31%;
+      top: 68%;
 
       transform: translate(-50%, -50%);
 
@@ -665,7 +655,7 @@
       background:
         radial-gradient(circle,
           color-mix(in srgb,
-            var(--gold) 9%,
+            var(--gold) 7%,
             transparent),
           transparent 70%);
 
@@ -717,12 +707,14 @@
 
       .hero-photo-frame {
         height: 52svh;
-
         width: 100%;
-
         justify-content: center;
-
         align-items: flex-end;
+      }
+
+      .hero-photo {
+        width: 100%;
+        height: 108%;
       }
 
       .hero-grid>div:last-child {
@@ -746,8 +738,10 @@
       }
 
       .hero::after {
+        width: 420px;
+        height: 340px;
         left: 50%;
-        top: 40%;
+        top: 66%;
       }
 
       @media (max-width: 700px) {
@@ -4859,6 +4853,246 @@
     }
   </style>
   </link>
+
+  <style id="hero-archive-redesign">
+    /* HERO REDESIGN — bagian setelah hero tidak diubah */
+    .hero {
+      isolation: isolate;
+      min-height: 100svh;
+      padding: 84px 0 0;
+      background: #0d0d0f;
+      color: #f3eee9;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 34% 52%, rgba(160, 115, 88, .12), transparent 34%),
+        linear-gradient(to right, rgba(255, 255, 255, .105) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, .105) 1px, transparent 1px);
+      background-size: auto, 88px 88px, 88px 88px;
+    }
+
+    .hero::after {
+      width: min(560px, 55vw);
+      height: min(560px, 55vw);
+      left: 34%;
+      top: 52%;
+      background: radial-gradient(circle, rgba(207, 157, 111, .15), rgba(207, 157, 111, .035) 42%, transparent 72%);
+      filter: blur(8px);
+      z-index: 0;
+    }
+
+    #nav {
+      color: #f3eee9;
+      border-bottom-color: rgba(255, 255, 255, .13);
+    }
+
+    #nav .brand,
+    #nav .navlinks,
+    #nav #theme-btn {
+      color: #f3eee9;
+    }
+
+    #nav .navlinks a::after {
+      background: #e3bd82;
+    }
+
+    #nav .language-switcher {
+      background: rgba(18, 18, 20, .72);
+      border-color: rgba(255, 255, 255, .16);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, .22);
+    }
+
+    #nav .lang-btn {
+      color: rgba(243, 238, 233, .72);
+    }
+
+    #nav .lang-btn.active,
+    #nav .lang-btn:hover {
+      color: #211811;
+      background: #f0d2b1;
+      box-shadow: 0 0 18px rgba(217, 173, 122, .18);
+    }
+
+    #nav #theme-btn {
+      border-color: rgba(255, 255, 255, .18);
+    }
+
+    #nav.solid {
+      background: rgba(13, 13, 15, .88);
+      border-bottom-color: rgba(255, 255, 255, .12);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      width: min(1500px, 100%);
+      min-height: calc(100svh - 84px);
+      grid-template-columns: 44% 56%;
+      align-items: center;
+    }
+
+    .hero-photo-frame {
+      height: calc(100svh - 84px);
+      align-items: flex-end;
+      justify-content: center;
+      overflow: visible;
+      background: transparent;
+    }
+
+    .hero-photo-frame::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      width: 92%;
+      height: 78%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(218, 199, 183, .92) 0%, rgba(120, 105, 96, .32) 42%, transparent 72%);
+      filter: blur(28px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-photo {
+      position: relative;
+      z-index: 1;
+      width: 120%;
+      height: 108%;
+      object-fit: contain;
+      object-position: center bottom;
+      transform: translate(2%, -1%);
+      mix-blend-mode: darken;
+      filter:
+        drop-shadow(0 0 24px rgba(235, 205, 177, .09)) drop-shadow(0 24px 34px rgba(0, 0, 0, .28));
+      transition: transform .6s ease, filter .6s ease;
+    }
+
+    .hero-photo-frame:hover .hero-photo {
+      transform: translate(2%, -2%);
+      filter:
+        drop-shadow(0 0 30px rgba(235, 205, 177, .14)) drop-shadow(0 28px 38px rgba(0, 0, 0, .32));
+    }
+
+    .hero-grid>div:last-child {
+      z-index: 3;
+      padding: 40px clamp(25px, 4vw, 70px) 40px 0;
+    }
+
+    .hero-title {
+      max-width: 8ch;
+      color: #f3eee9;
+      font-size: clamp(4.6rem, 7.5vw, 8.8rem);
+      line-height: .82;
+      letter-spacing: -.045em;
+      font-weight: 500;
+      text-wrap: balance;
+    }
+
+    .hero-name {
+      margin-top: 38px;
+      color: rgba(243, 238, 233, .72);
+      font-size: clamp(.9rem, 1.55vw, 1.35rem);
+      letter-spacing: .075em;
+    }
+
+    .hero-sub {
+      margin-top: 12px;
+      color: #d9ad7a;
+      font-size: clamp(.82rem, 1.15vw, 1.05rem);
+      letter-spacing: .035em;
+    }
+
+    @media (max-width: 1000px) {
+      .hero-grid {
+        grid-template-columns: 43% 57%;
+      }
+
+      .hero-title {
+        font-size: clamp(4rem, 8vw, 6.8rem);
+      }
+
+      .hero-photo {
+        width: 125%;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        min-height: 100svh;
+        padding-top: 78px;
+      }
+
+      .hero-grid {
+        min-height: calc(100svh - 78px);
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(42svh, 52svh) auto;
+        align-content: center;
+      }
+
+      .hero-photo-frame {
+        width: 100%;
+        height: 52svh;
+        justify-content: center;
+        align-items: flex-end;
+      }
+
+      .hero-photo {
+        width: min(110%, 500px);
+        height: 108%;
+        transform: translateY(-50%);
+      }
+
+      .hero-photo-frame:hover .hero-photo {
+        transform: translateY(-2%);
+      }
+
+      .hero-grid>div:last-child {
+        padding: 8px 20px 48px;
+        align-items: center;
+        text-align: center;
+      }
+
+      .hero-title {
+        max-width: none;
+        font-size: clamp(3.5rem, 16vw, 6rem);
+        line-height: .86;
+      }
+
+      .hero-name {
+        margin-top: 22px;
+        font-size: clamp(.8rem, 3.4vw, 1rem);
+      }
+
+      .hero-sub {
+        font-size: .82rem;
+      }
+
+      .hero::after {
+        width: 90vw;
+        height: 90vw;
+        left: 50%;
+        top: 37%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .hero-photo,
+      .hero-photo-frame:hover .hero-photo {
+        transition: none;
+        transform: none;
+      }
+    }
+  </style>
+
 </head>
 
 <body>
@@ -4908,7 +5142,7 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-photo-frame">
-        <img alt="Profile photo" class="hero-photo" src="img/hero.png" />
+        <img alt="Profile photo" class="hero-photo" src="img/pp2.png" />
       </div>
       <div>
         <h1 class="hero-title">
